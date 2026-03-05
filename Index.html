@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolo Anestésico – Cirugía Carotídea</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2b;
+      --panel-2: #17233a;
+      --text: #eef4ff;
+      --muted: #a9b7d0;
+      --line: #2a3a5e;
+      --accent: #6fb1ff;
+      --accent-2: #8ef0d2;
+      --warn: #ffcf70;
+      --danger: #ff8d8d;
+      --ok: #8fe3a2;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #0a0f1b 0%, #0b1220 100%);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,.88);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin: -16px -16px 16px;
+      padding: 14px 16px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.8rem);
+      line-height: 1.1;
+    }
+
+    .title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .badge-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0,1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: .9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(111,177,255,.08);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: rgba(255,207,112,.08);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: rgba(255,141,141,.08);
+    }
+
+    .callout.ok {
+      border-left-color: var(--ok);
+      background: rgba(143,227,162,.08);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: .84rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 11px;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    details[open] summary::after { content: "–"; }
+
+    .details-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    ul, ol {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    li { margin: 6px 0; }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkitem {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .checkitem input {
+      margin-top: 4px;
+      transform: scale(1.2);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: linear-gradient(180deg, rgba(111,177,255,.2), rgba(111,177,255,.1));
+      border-color: #5c95da;
+    }
+
+    .search {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+      font-size: .95rem;
+    }
+
+    .mini {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+      padding: 16px 0 32px;
+    }
+
+    .hr {
+      height: 1px;
+      background: rgba(255,255,255,.08);
+      margin: 16px 0;
+    }
+
+    .kbd {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0a1323;
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+      .top-nav { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 12px; }
+      .header { margin: -12px -12px 12px; padding: 12px; }
+      .hero-grid, .two-col, .top-nav { grid-template-columns: 1fr; }
+      .card { padding: 14px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-row">
+        <div class="title">
+          <h1>Cirugía carotídea · consulta rápida de Anestesia</h1>
+          <p>Versión web operativa para consulta en quirófano</p>
+        </div>
+        <div class="badge-wrap">
+          <div class="badge">Basado en protocolo local 111Q-PT-002 REV01 (05/2024)</div>
+          <div class="badge">Uso clínico rápido</div>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#resumen">Resumen</a>
+        <a href="#preop">Preanestesia</a>
+        <a href="#intraop">Intraoperatorio</a>
+        <a href="#monitorizacion">Monitorización</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#postop">Postoperatorio</a>
+      </nav>
+    </header>
+
+    <section class="card" id="resumen">
+      <h2>Resumen ejecutivo</h2>
+      <p class="subtle">El objetivo anestésico es optimizar la perfusión cerebral, minimizar el estrés miocárdico y permitir valoración neurológica/despertar rápidos. El protocolo no establece superioridad concluyente entre anestesia general y locorregional; la elección debe individualizarse según paciente, equipo y condiciones del procedimiento.</p>
+      <div class="hero-grid">
+        <div class="metric">
+          <div class="label">TAM objetivo</div>
+          <div class="value">Normal o +10–20%</div>
+        </div>
+        <div class="metric">
+          <div class="label">Hto recomendado</div>
+          <div class="value">≥ 30%</div>
+        </div>
+        <div class="metric">
+          <div class="label">Stump pressure</div>
+          <div class="value">&lt; 50 mmHg → valorar shunt</div>
+        </div>
+        <div class="metric">
+          <div class="label">NIRS</div>
+          <div class="value">↓ &gt; 12% → valorar shunt</div>
+        </div>
+      </div>
+      <div class="callout ok"><strong>Claves prácticas:</strong> evitar hiperextensión/hiperrotación cervical excesivas, normocapnia, normoglucemia, control hemodinámico estricto, despertar suave, y vigilancia de hematoma cervical/compromiso de vía aérea.</div>
+      <div class="chips">
+        <span class="chip">2 vías venosas 18G mínimo</span>
+        <span class="chip">A-line continua</span>
+        <span class="chip">DII + V5</span>
+        <span class="chip">Capnografía</span>
+        <span class="chip">Temperatura</span>
+        <span class="chip">Oximetría cerebral</span>
+        <span class="chip">PESS si disponibles</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="stack">
+        <section class="card" id="preop">
+          <h2>Preanestesia</h2>
+          <input class="search" id="searchBox" type="text" placeholder="Buscar dentro del protocolo: p. ej. clopidogrel, shunt, dexmedetomidina..." />
+          <div class="toolbar">
+            <button onclick="expandAll()">Expandir todo</button>
+            <button onclick="collapseAll()">Plegar todo</button>
+            <button onclick="clearChecks()">Reset checkboxes</button>
+          </div>
+
+          <details open data-search="riesgo coronariopatia hipertension insuficiencia renal acv diabetes">
+            <summary>Perfil del paciente y puntos de riesgo</summary>
+            <div class="details-body">
+              <ul>
+                <li>Paciente típicamente con vasculopatía oclusiva generalizada y patología vascular múltiple asociada.</li>
+                <li>Comorbilidades frecuentes: ACV, HTA, enfermedad coronaria, diabetes mellitus; la insuficiencia renal incrementa la morbimortalidad.</li>
+                <li>La edad &gt; 75 años por sí sola no contraindica la endarterectomía carotídea.</li>
+                <li>En coronariopatía, la cirugía se considera de riesgo intermedio; estudios adicionales sólo si angina inestable, IAM reciente, insuficiencia cardiaca descompensada, arritmia o valvulopatía severa.</li>
+                <li>Si coexisten estenosis coronaria y carotídea, suele priorizarse el territorio sintomático predominante.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="hipertension control tensional autorregulacion cerebral">
+            <summary>Hipertensión arterial</summary>
+            <div class="details-body">
+              <ul>
+                <li>HTA mal controlada (&gt;170/95) se asocia a mayor labilidad intra y postoperatoria.</li>
+                <li>Se recomienda optimizar control antes de cirugía.</li>
+                <li>En HTA crónica, la autorregulación cerebral está desplazada a la derecha: evitar descensos bruscos a cifras “normales” teóricas.</li>
+                <li>Prioridad práctica: estabilidad tensional, siempre que la TA no exceda aproximadamente 170/90.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="antiagregacion aspirina clopidogrel estatinas tabaquismo diabetes">
+            <summary>Terapia médica perioperatoria</summary>
+            <div class="details-body">
+              <ul>
+                <li>En EAC: mantener aspirina a dosis bajas 75–325 mg/día durante el periodo perioperatorio.</li>
+                <li>Stent carotídeo: doble antiagregación con clopidogrel + aspirina.</li>
+                <li>Estatinas: iniciar antes de revascularización y mantener después.</li>
+                <li>Diabetes: control glucémico estricto.</li>
+                <li>Insistir en cese tabáquico.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="tecnica anestesica general regional locorregional gala">
+            <summary>Elección de técnica anestésica</summary>
+            <div class="details-body">
+              <div class="two-col">
+                <div>
+                  <h3>Anestesia locorregional</h3>
+                  <ul>
+                    <li>Permite monitorización neurológica directa, continua y fiable.</li>
+                    <li>Menos complicaciones cardiorrespiratorias y mayor estabilidad hemodinámica.</li>
+                    <li>Puede aumentar el confort fisiológico durante clampaje.</li>
+                  </ul>
+                  <div class="callout warn"><strong>Limitaciones:</strong> ansiedad/dolor, exigencia de cooperación, vía aérea difícil potencial, complicaciones del bloqueo, menor idoneidad en tiempos prolongados o cuello/anatomía desfavorable.</div>
+                </div>
+                <div>
+                  <h3>Anestesia general</h3>
+                  <ul>
+                    <li>Control total de vía aérea y ventilación.</li>
+                    <li>Mejores condiciones técnicas, menos movimientos/tos.</li>
+                    <li>Frecuentemente TIVA en la práctica del anexo.</li>
+                  </ul>
+                  <div class="callout warn"><strong>Limitaciones:</strong> requiere monitorización neurológica indirecta, mayor frecuencia de shunt y riesgo de depresión circulatoria.</div>
+                </div>
+              </div>
+              <div class="callout">No hay evidencia suficiente para declarar superioridad global de una técnica sobre otra; la experiencia del equipo sigue siendo determinante.</div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="intraop">
+          <h2>Intraoperatorio</h2>
+
+          <details open data-search="induccion intubacion fibra flexometalico urapidilo efedrina fenilefrina clevidipino">
+            <summary>Inducción</summary>
+            <div class="details-body">
+              <ul>
+                <li>Fentanilo 2–3 mcg/kg</li>
+                <li>Lidocaína 0.5–1 mg/kg</li>
+                <li>Propofol 1–2 mg/kg lento o etomidato 0.1–0.4 mg/kg si inestabilidad hemodinámica</li>
+                <li>Rocuronio 0.6 mg/kg</li>
+                <li>Recomendable TET flexometálico por la posición cervical.</li>
+                <li>Disponibilidad para control de TA tras inducción: urapidilo, efedrina, fenilefrina, clevidipino.</li>
+                <li>Si vía aérea difícil, considerar intubación despierto con fibrobroncoscopio.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="mantenimiento tiva propofol remifentanilo sevoflurano plasmalyte act gasometria">
+            <summary>Mantenimiento</summary>
+            <div class="details-body">
+              <ul>
+                <li>Decúbito supino evitando hiperextensión e hiperrotación cervical excesivas.</li>
+                <li>Canalizar segunda vía venosa y arteria radial; si inestabilidad, valorar arteria antes de inducción.</li>
+                <li>Si inestabilidad hemodinámica previa, valorar CVC (preferencia subclavia contralateral) y noradrenalina.</li>
+                <li>Gasometría arterial. Hematocrito óptimo ≥30%.</li>
+                <li>ACT basal previo a incisión.</li>
+                <li>Cristaloide balanceado preferente: 4 ml/kg/h.</li>
+                <li>Valorar sondaje vesical o colector.</li>
+              </ul>
+              <div class="callout ok"><strong>TIVA habitual según anexo:</strong> Propofol 4–12 mg/kg/h + remifentanilo 0.05–2 mcg/kg/min, guiados por profundidad anestésica y hemodinámica.</div>
+              <div class="callout"><strong>Alternativa inhalatoria:</strong> sevoflurano ≤1 CAM; en la práctica, poco utilizado por interferencia con PESS.</div>
+            </div>
+          </details>
+
+          <details data-search="proteccion cerebral normoglucemia normocapnia hipertension leve hemodilucion tiopental lidocaina shunt">
+            <summary>Protección cerebral</summary>
+            <div class="details-body">
+              <ul>
+                <li>Normocapnia y adecuada perfusión cerebral.</li>
+                <li>Normoglucemia; evitar aportes de glucosa perioperatorios innecesarios.</li>
+                <li>Mantener TAM normal o ligeramente elevada (+10–20%) durante situaciones de riesgo isquémico.</li>
+                <li>Hto objetivo alrededor de 30% para optimizar reología.</li>
+                <li>El shunt funcionante no garantiza por sí solo una perfusión adecuada si hay hipotensión o bajo gasto.</li>
+                <li>La infiltración rutinaria del seno carotídeo no ha demostrado beneficio claro.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="shunt nirs pess stump pressure clampaje carotideo eeg">
+            <summary>Criterios prácticos para valorar shunt</summary>
+            <div class="details-body">
+              <div class="callout danger"><strong>Valorar establecimiento de shunt vascular si:</strong></div>
+              <ul>
+                <li>Descenso de oximetría cerebral &gt; 12%</li>
+                <li>Disminución de amplitud de PESS &gt; 50%</li>
+                <li>Presión del muñón carotídeo &lt; 50 mmHg</li>
+                <li>En anestesia regional: alteraciones neurológicas clínicas durante clampaje</li>
+              </ul>
+              <div class="callout warn"><strong>Documentar siempre:</strong> tiempo de clampaje, uso/no uso de shunt, dosis/tiempo de heparina, reversión con protamina si procede.</div>
+            </div>
+          </details>
+
+          <details data-search="sedacion dexmedetomidina propofol remifentanilo">
+            <summary>Sedación complementaria</summary>
+            <div class="details-body">
+              <ul>
+                <li>Dexmedetomidina: buen perfil por sedación/analgesia sin depresión respiratoria, con precaución por bradicardia e hipotensión.</li>
+                <li>Propofol y remifentanilo: también útiles, con bajo riesgo de isquemia miocárdica.</li>
+                <li>Objetivo: reducir ansiedad manteniendo capacidad de interacción cuando se busca control neurológico.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="educcion extubacion lidocaina hematoma cervical test fugas">
+            <summary>Educción y extubación</summary>
+            <div class="details-body">
+              <ul>
+                <li>Despertar suave, evitando picos hipertensivos y maniobras de Valsalva.</li>
+                <li>Añadir analgesia simple si precisa.</li>
+                <li>Control de TA antes de extubación si es necesario.</li>
+                <li>Lidocaína 0.5–1 mg/kg antes de extubación.</li>
+                <li>Confirmar ausencia de hipoxemia, hipercapnia e hipotermia.</li>
+                <li>Verificar reversión adecuada del bloqueo neuromuscular.</li>
+                <li>Comprobar ausencia de hematoma o edema cervical y realizar test de fugas del TET.</li>
+                <li>Disponer de dispositivos de rescate de vía aérea en extubación.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="monitorizacion">
+          <h2>Monitorización</h2>
+          <div class="two-col">
+            <div>
+              <h3>General</h3>
+              <ul>
+                <li>ECG derivaciones DII y V5</li>
+                <li>SpO₂</li>
+                <li>Presión arterial invasiva continua</li>
+                <li>Capnografía / EtCO₂</li>
+                <li>Profundidad anestésica</li>
+                <li>Temperatura</li>
+                <li>Valorar gasto cardiaco en FE deprimida</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Neurológica</h3>
+              <ul>
+                <li>Exploración clínica despierto = gold standard bajo regional</li>
+                <li>Oximetría cerebral (NIRS)</li>
+                <li>PESS</li>
+                <li>EEG si disponible</li>
+                <li>Doppler transcraneal</li>
+                <li>Stump pressure</li>
+              </ul>
+            </div>
+          </div>
+          <div class="hr"></div>
+          <details open data-search="exploracion neurologica despierto lenguaje fuerza contralateral contar 10 a 0">
+            <summary>Exploración neurológica bajo anestesia regional</summary>
+            <div class="details-body">
+              <ul>
+                <li>Comprobar orientación y respuesta a órdenes sencillas.</li>
+                <li>Puede usarse cuenta atrás 10 → 0.</li>
+                <li>Valorar fuerza contralateral (p. ej. apretar muñeco/bolsa).</li>
+                <li>Signos de isquemia: pérdida de conciencia, alteración del lenguaje, debilidad contralateral, confusión, agitación, cese de comunicación o convulsión.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details data-search="nirs rso2 descenso 12% eeg bis doppler transcraneal pess">
+            <summary>Interpretación rápida de monitores</summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>NIRS:</strong> descenso rSO₂ &gt; 12% sugiere bajo flujo cerebral.</li>
+                <li><strong>Stump pressure:</strong> presiones &gt; 50 mmHg suelen considerarse apropiadas.</li>
+                <li><strong>EEG:</strong> enlentecimiento tras clampaje sugiere necesidad de shunt; interpretación compleja.</li>
+                <li><strong>BIS:</strong> no recomendado como monitor principal; sólo detecta alteraciones frontales.</li>
+                <li><strong>DTC:</strong> caída &gt;60% de velocidad tras clampaje sugiere mala tolerancia hemodinámica.</li>
+                <li><strong>PESS:</strong> disminución amplitud &gt;50% es criterio práctico de alerta.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" id="checklist">
+          <h2>Checklist de quirófano</h2>
+          <p class="subtle">Basado en el anexo de check-list para preparación del quirófano.</p>
+          <div class="checklist" id="checklistContainer">
+            <label class="checkitem"><input type="checkbox" /> <span>ECG DII + V5, SpO₂, PAI, capnografía, profundidad anestésica, temperatura</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Oximetría cerebral preparada</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>PESS coordinados con Neurofisiólogo; sensor en TET si procede</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>2 accesos venosos 18G mínimo</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Arteria radial prevista/canalizada</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Antibioprofilaxis: cefazolina 1–2 g IV; alergia: valorar vancomicina 1 g o clindamicina 600 mg</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Fármacos preparados: propofol, remifentanilo, fentanilo, lidocaína, rocuronio, etomidato si precisa</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Fármacos hemodinámicos disponibles: urapidilo, efedrina, fenilefrina, clevidipino; NA si precisa</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>TET flexometálico disponible</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Fibrobroncoscopio / plan de VA difícil si indicado</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>ACT basal y gasometría previstos</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Plasmalyte / cristaloide balanceado listo</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Dispositivos de rescate de vía aérea y plan extubación preparados</span></label>
+            <label class="checkitem"><input type="checkbox" /> <span>Monitorización de transporte a críticos preparada</span></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Fármacos y rangos del anexo</h2>
+          <ul>
+            <li><strong>Bloqueo cervical superficial ecoguiado (analgesia):</strong> ropivacaína 0,1% + mepivacaína 1%, 5–10 mL</li>
+            <li><strong>Fentanilo:</strong> 2–3 mcg/kg</li>
+            <li><strong>Lidocaína:</strong> 0.5–1 mg/kg</li>
+            <li><strong>Propofol inducción:</strong> 1–2 mg/kg lento</li>
+            <li><strong>Etomidato:</strong> 0.1–0.4 mg/kg si inestabilidad</li>
+            <li><strong>Rocuronio:</strong> 0.6 mg/kg</li>
+            <li><strong>Propofol mantenimiento:</strong> 4–12 mg/kg/h</li>
+            <li><strong>Remifentanilo:</strong> 0.05–2 mcg/kg/min</li>
+            <li><strong>Sevoflurano:</strong> ≤1 CAM si técnica inhalatoria</li>
+          </ul>
+          <div class="callout warn">Los rangos se muestran como consulta rápida derivada del protocolo. No sustituyen juicio clínico, individualización ni verificación farmacológica habitual.</div>
+        </section>
+
+        <section class="card" id="postop">
+          <h2>Postoperatorio</h2>
+          <div class="callout ok"><strong>Destino:</strong> Unidad de Cuidados Críticos de Anestesia al menos las primeras 24 horas.</div>
+          <details open data-search="complicaciones postoperatorias hematoma cervical infarto cerebral pares craneales">
+            <summary>Complicaciones inmediatas</summary>
+            <div class="details-body">
+              <ul>
+                <li>Infarto cerebral tras endarterectomía: reevaluar carótida si intraoperatorio; TC craneal urgente si en primeras 24 h.</li>
+                <li>Inestabilidad hemodinámica: hipo/hipertensión.</li>
+                <li>Hematoma cervical con compromiso de vía aérea.</li>
+                <li>Lesión de pares craneales (sobre todo recurrente e hipogloso), habitualmente reversibles en 30 días.</li>
+              </ul>
+            </div>
+          </details>
+          <details data-search="hiperperfusion cerebral cefalea convulsiones hemorragia intracerebral">
+            <summary>Síndrome de hiperperfusión cerebral</summary>
+            <div class="details-body">
+              <ul>
+                <li>Incidencia aproximada: ~1%.</li>
+                <li>Suele aparecer 2–7 días tras la intervención.</li>
+                <li>Manifestaciones: cefalea intensa, déficit neurológico, convulsiones, potencial hemorragia intracerebral.</li>
+                <li>Factores de riesgo: infarto isquémico ipsilateral reciente, estenosis severa ipsi/contralateral, aumento marcado de perfusión tras reperfusión, HTA severa postoperatoria.</li>
+                <li>Prevención/manejo: monitorización estrecha y titulación meticulosa del control hemodinámico.</li>
+              </ul>
+            </div>
+          </details>
+          <details data-search="complicaciones tardias restenosis infeccion parche stent">
+            <summary>Complicaciones tardías</summary>
+            <div class="details-body">
+              <ul>
+                <li>Infección de stent/parche: ~1% a partir de 3 meses.</li>
+                <li>Reestenosis carotídea &gt;70% tras 6 meses: ~4–6%.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>Notas de uso</h2>
+          <ul>
+            <li>Esta app está pensada para consulta rápida en quirófano y resume el contenido operativo del protocolo.</li>
+            <li>No incluye toda la bibliografía ni el texto completo literal.</li>
+            <li>Conviene mantener disponible el protocolo PDF original para revisión extendida.</li>
+          </ul>
+          <p class="mini">Atajo visual: usa el buscador superior y las secciones plegables para localizar rápido conceptos clave.</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Consulta rápida HTML · Cirugía carotídea · Anestesia
+    </footer>
+  </div>
+
+  <script>
+    function expandAll() {
+      document.querySelectorAll('details').forEach(d => d.open = true);
+    }
+
+    function collapseAll() {
+      document.querySelectorAll('details').forEach(d => d.open = false);
+    }
+
+    function clearChecks() {
+      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(c => c.checked = false);
+      localStorage.removeItem('carotidChecklistState');
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    const searchable = Array.from(document.querySelectorAll('details[data-search]'));
+
+    searchBox.addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      searchable.forEach(el => {
+        const haystack = (el.dataset.search + ' ' + el.textContent).toLowerCase();
+        const show = !q || haystack.includes(q);
+        el.classList.toggle('hidden', !show);
+        if (show && q) el.open = true;
+      });
+    });
+
+    const checkboxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
+    const storageKey = 'carotidChecklistState';
+
+    function saveChecks() {
+      const state = checkboxes.map(c => c.checked);
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function loadChecks() {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      try {
+        const state = JSON.parse(raw);
+        checkboxes.forEach((c, i) => c.checked = !!state[i]);
+      } catch (e) {}
+    }
+
+    checkboxes.forEach(c => c.addEventListener('change', saveChecks));
+    loadChecks();
+  </script>
+</body>
+</html>
